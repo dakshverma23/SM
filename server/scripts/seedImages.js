@@ -1,8 +1,6 @@
+import '../env.js'
 import mongoose from 'mongoose'
-import dotenv from 'dotenv'
 import NewArrival from '../models/NewArrival.js'
-
-dotenv.config()
 
 const seedImages = async () => {
   try {

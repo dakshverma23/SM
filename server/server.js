@@ -1,11 +1,10 @@
+import './env.js'
 import express from 'express'
 import mongoose from 'mongoose'
 import cors from 'cors'
-import dotenv from 'dotenv'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
-// Import routes
 import authRoutes from './routes/auth.js'
 import productRoutes from './routes/products.js'
 import orderRoutes from './routes/orders.js'
@@ -14,8 +13,6 @@ import newArrivalRoutes from './routes/newArrivals.js'
 import magazineRoutes from './routes/magazine.js'
 import carouselRoutes from './routes/carousel.js'
 import siteSettingsRoutes from './routes/siteSettings.js'
-
-dotenv.config()
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)

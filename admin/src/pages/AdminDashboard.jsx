@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import { apiUrl } from '../config/api.js'
 import './AdminDashboard.css'
 import NewArrivalsManager from '../components/NewArrivalsManager'
 import ProductsManager from '../components/ProductsManager'
@@ -30,13 +31,13 @@ const AdminDashboard = () => {
       const token = localStorage.getItem('adminToken')
       
       // Fetch orders
-      const ordersRes = await fetch('http://localhost:5000/api/orders', {
+      const ordersRes = await fetch(apiUrl('/api/orders'), {
         headers: { 'Authorization': `Bearer ${token}` }
       })
       const ordersData = await ordersRes.json()
       
       // Fetch products
-      const productsRes = await fetch('http://localhost:5000/api/products')
+      const productsRes = await fetch(apiUrl('/api/products'))
       const productsData = await productsRes.json()
 
       if (ordersData.success && productsData.success) {

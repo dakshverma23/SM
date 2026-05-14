@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { getImageUrl } from '../utils/imageHelper'
+import { apiUrl } from '../config/api.js'
 import './CollectionManager.css'
 
 const CollectionManager = () => {
@@ -38,7 +39,7 @@ const CollectionManager = () => {
   const fetchCollectionProducts = async () => {
     try {
       const token = localStorage.getItem('adminToken')
-      const response = await fetch('http://localhost:5000/api/products?inCollection=true', {
+      const response = await fetch(apiUrl('/api/products?inCollection=true'), {
         headers: { 'Authorization': `Bearer ${token}` }
       })
       const data = await response.json()
@@ -54,7 +55,7 @@ const CollectionManager = () => {
 
   const fetchCollectionCount = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/products/collection/count')
+      const response = await fetch(apiUrl('/api/products/collection/count'))
       const data = await response.json()
       if (data.success) {
         setCollectionCount(data.count)
@@ -67,7 +68,7 @@ const CollectionManager = () => {
   const fetchAvailableProducts = async () => {
     try {
       const token = localStorage.getItem('adminToken')
-      const response = await fetch('http://localhost:5000/api/products', {
+      const response = await fetch(apiUrl('/api/products'), {
         headers: { 'Authorization': `Bearer ${token}` }
       })
       const data = await response.json()
@@ -89,7 +90,7 @@ const CollectionManager = () => {
 
     try {
       const token = localStorage.getItem('adminToken')
-      const response = await fetch(`http://localhost:5000/api/products/${productId}`, {
+      const response = await fetch(apiUrl(`/api/products/${productId}`), {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -118,7 +119,7 @@ const CollectionManager = () => {
 
     try {
       const token = localStorage.getItem('adminToken')
-      const response = await fetch(`http://localhost:5000/api/products/${productId}`, {
+      const response = await fetch(apiUrl(`/api/products/${productId}`), {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

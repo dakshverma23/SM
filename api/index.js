@@ -1,4 +1,5 @@
 // Vercel serverless function with dynamic imports
+import '../server/env.js'
 import mongoose from 'mongoose'
 import express from 'express'
 import cors from 'cors'
